@@ -52,6 +52,8 @@ __exportStar(require("./order-item-status"), exports);
 __exportStar(require("./line-type"), exports);
 __exportStar(require("./ticket-status"), exports);
 __exportStar(require("./event-status"), exports);
+__exportStar(require("./event-addon-requirement"), exports);
+__exportStar(require("./event-addon-quantity-mode"), exports);
 __exportStar(require("./participant-information-policy"), exports);
 __exportStar(require("./payment-method-type"), exports);
 __exportStar(require("./appointment-status"), exports);

@@ -36,6 +36,8 @@ export * from './order-item-status';
 export * from './line-type';
 export * from './ticket-status';
 export * from './event-status';
+export * from './event-addon-requirement';
+export * from './event-addon-quantity-mode';
 export * from './participant-information-policy';
 export * from './payment-method-type';
 export * from './appointment-status';
