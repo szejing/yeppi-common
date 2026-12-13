@@ -8,4 +8,5 @@ export * from './ga4-measurement-id';
 export * from './error-response';
 export * from './store-handle';
 export * from './phone-identity';
+export * from './user-roles';
 //# sourceMappingURL=index.d.ts.map
