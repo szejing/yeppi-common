@@ -15,7 +15,7 @@
 	"scripts": {
 		"build": "npm run build:esm && npm run build:cjs",
 		"remove": "rm -rf dist && rm -rf node_modules",
-		"rebuild": "rm -rf dist && rm -rf node_modules",
+		"rebuild": "rm -rf dist && rm -rf node_modules && bun install",
 		"build:esm": "tsc -p tsconfig.esm.json",
 		"build:cjs": "tsc -p tsconfig.cjs.json"
 	},
@@ -31,7 +31,7 @@
 		"typescript": "^6.0.3"
 	},
 	"dependencies": {
-		"@types/node": "^25.9.3",
+		"@types/node": "^25.9.13",
 		"date-fns": "^4.1.0",
 		"libphonenumber-js": "^1.13.17"
 	}
