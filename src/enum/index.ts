@@ -36,6 +36,7 @@ export * from './filter-type';
 export * from './order-item-status';
 export * from './line-type';
 export * from './ticket-status';
+export * from './email-status';
 export * from './event-status';
 export * from './event-addon-requirement';
 export * from './event-addon-quantity-mode';

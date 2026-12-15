@@ -51,6 +51,7 @@ __exportStar(require("./filter-type"), exports);
 __exportStar(require("./order-item-status"), exports);
 __exportStar(require("./line-type"), exports);
 __exportStar(require("./ticket-status"), exports);
+__exportStar(require("./email-status"), exports);
 __exportStar(require("./event-status"), exports);
 __exportStar(require("./event-addon-requirement"), exports);
 __exportStar(require("./event-addon-quantity-mode"), exports);
