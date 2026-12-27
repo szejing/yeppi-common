@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.parsePhoneIdentity = void 0;
+exports.formatPhone = exports.parsePhoneIdentity = void 0;
 const libphonenumber_js_1 = require("libphonenumber-js");
 const PREFERRED_COUNTRY_FOR_CALLING_CODE = {
     '1': 'US',
@@ -42,3 +42,39 @@ const parsePhoneIdentity = (dialCode, nationalNumber) => {
     };
 };
 exports.parsePhoneIdentity = parsePhoneIdentity;
+const parseStoredPhone = (dialCode, nationalNumber) => {
+    const country = countryForCallingCode(dialCode);
+    if (country)
+        return (0, libphonenumber_js_1.parsePhoneNumberFromString)(nationalNumber, country);
+    if (dialCode)
+        return (0, libphonenumber_js_1.parsePhoneNumberFromString)(`+${dialCode}${nationalNumber}`);
+    return (0, libphonenumber_js_1.parsePhoneNumberFromString)(nationalNumber);
+};
+/**
+ * Staff-facing phone text plus an E.164 tel value.
+ * Display uses the numbering plan's national format, with the dial code in parentheses.
+ */
+const formatPhone = (dialCode, nationalNumber) => {
+    const identity = (0, exports.parsePhoneIdentity)(dialCode, nationalNumber);
+    if (!identity.nationalNumber) {
+        return { display: '', tel: '' };
+    }
+    const parsed = parseStoredPhone(identity.dialCode, identity.nationalNumber);
+    if (parsed?.isPossible() && parsed.countryCallingCode && parsed.nationalNumber) {
+        return {
+            display: `(+${parsed.countryCallingCode}) ${parsed.formatNational()}`,
+            tel: parsed.number,
+        };
+    }
+    if (!identity.dialCode) {
+        return {
+            display: identity.nationalNumber,
+            tel: identity.nationalNumber,
+        };
+    }
+    return {
+        display: `(+${identity.dialCode}) ${identity.nationalNumber}`,
+        tel: `+${identity.dialCode}${identity.nationalNumber}`,
+    };
+};
+exports.formatPhone = formatPhone;

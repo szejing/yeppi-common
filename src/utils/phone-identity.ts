@@ -10,6 +10,11 @@ export type PhoneIdentity = {
 	nationalNumber: string;
 };
 
+export type FormattedPhone = {
+	display: string;
+	tel: string;
+};
+
 const PREFERRED_COUNTRY_FOR_CALLING_CODE: Record<string, CountryCode> = {
 	'1': 'US',
 	'7': 'RU',
@@ -54,5 +59,46 @@ export const parsePhoneIdentity = (
 	return {
 		dialCode: selectedDial,
 		nationalNumber: typedDigits,
+	};
+};
+
+const parseStoredPhone = (dialCode: string, nationalNumber: string) => {
+	const country = countryForCallingCode(dialCode);
+	if (country) return parsePhoneNumberFromString(nationalNumber, country);
+	if (dialCode) return parsePhoneNumberFromString(`+${dialCode}${nationalNumber}`);
+	return parsePhoneNumberFromString(nationalNumber);
+};
+
+/**
+ * Staff-facing phone text plus an E.164 tel value.
+ * Display uses the numbering plan's national format, with the dial code in parentheses.
+ */
+export const formatPhone = (
+	dialCode?: string | null,
+	nationalNumber?: string | null,
+): FormattedPhone => {
+	const identity = parsePhoneIdentity(dialCode, nationalNumber);
+	if (!identity.nationalNumber) {
+		return { display: '', tel: '' };
+	}
+
+	const parsed = parseStoredPhone(identity.dialCode, identity.nationalNumber);
+	if (parsed?.isPossible() && parsed.countryCallingCode && parsed.nationalNumber) {
+		return {
+			display: `(+${parsed.countryCallingCode}) ${parsed.formatNational()}`,
+			tel: parsed.number,
+		};
+	}
+
+	if (!identity.dialCode) {
+		return {
+			display: identity.nationalNumber,
+			tel: identity.nationalNumber,
+		};
+	}
+
+	return {
+		display: `(+${identity.dialCode}) ${identity.nationalNumber}`,
+		tel: `+${identity.dialCode}${identity.nationalNumber}`,
 	};
 };
