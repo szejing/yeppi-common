@@ -68,3 +68,4 @@ __exportStar(require("./subs-duration"), exports);
 __exportStar(require("./commission-type"), exports);
 __exportStar(require("./customer-insight"), exports);
 __exportStar(require("./reason-type"), exports);
+__exportStar(require("./catalogue-booking"), exports);

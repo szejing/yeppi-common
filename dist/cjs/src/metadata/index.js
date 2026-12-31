@@ -17,3 +17,4 @@ Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./service"), exports);
 __exportStar(require("./merchant-customer"), exports);
 __exportStar(require("./payment-method"), exports);
+__exportStar(require("./catalogue-booking"), exports);

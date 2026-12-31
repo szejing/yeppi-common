@@ -25,3 +25,4 @@ __exportStar(require("./error-response"), exports);
 __exportStar(require("./store-handle"), exports);
 __exportStar(require("./phone-identity"), exports);
 __exportStar(require("./user-roles"), exports);
+__exportStar(require("./catalogue-booking"), exports);

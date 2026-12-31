@@ -9,6 +9,7 @@ export enum NotificationType {
 	APPOINTMENT_TO_RESCHEDULE = 'appointment_to_reschedule',
 	PRODUCT_IMAGE_IMPORT_FAILED = 'product_image_import_failed',
 	PLATFORM_ANNOUNCEMENT = 'platform_announcement',
+	NEW_ENQUIRY = 'new_enquiry',
 }
 
 export enum NotificationSeverity {

@@ -13,3 +13,4 @@ export * from './product';
 export * from './malaysia-states';
 export * from './component-color';
 export * from './platform-login';
+export * from './catalogue-booking';

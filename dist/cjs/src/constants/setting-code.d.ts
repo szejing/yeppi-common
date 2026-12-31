@@ -57,6 +57,7 @@ export declare const PRODUCT: {
     PURGE_DELETED_CATALOG_MEDIA: string;
     PRE_ORDER_MESSAGE: string;
     THRESHOLD_SHOW_STOCK_BALANCE: string;
+    CATALOGUE_MODE: string;
 };
 export declare const APPOINTMENT: {
     AUTO_CONFIRM: string;
@@ -77,6 +78,7 @@ export declare const EMAIL: {
     REFUND: string;
     CANCEL: string;
     APPOINTMENT: string;
+    CATALOGUE_ENQUIRY: string;
     WELCOME: string;
     ORDER_CONFIRMATION: string;
     PENDING_PAYMENT: string;
