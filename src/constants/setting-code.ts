@@ -60,6 +60,7 @@ export const PRODUCT = {
 	PURGE_DELETED_CATALOG_MEDIA: 'PurgeDeletedCatalogMedia',
 	PRE_ORDER_MESSAGE: 'PreOrderMessage',
 	THRESHOLD_SHOW_STOCK_BALANCE: 'ThresholdShowStockBalance',
+	CATALOGUE_MODE: 'CatalogueMode',
 };
 
 export const APPOINTMENT = {
@@ -84,6 +85,7 @@ export const EMAIL = {
 	REFUND: 'SendRefund',
 	CANCEL: 'SendCancel',
 	APPOINTMENT: 'SendAppointment',
+	CATALOGUE_ENQUIRY: 'SendCatalogueEnquiry',
 	WELCOME: 'SendWelcome',
 	ORDER_CONFIRMATION: 'SendOrderConfirmation',
 	PENDING_PAYMENT: 'SendPendingPayment',

@@ -52,3 +52,4 @@ export * from './subs-duration';
 export * from './commission-type';
 export * from './customer-insight';
 export * from './reason-type';
+export * from './catalogue-booking';

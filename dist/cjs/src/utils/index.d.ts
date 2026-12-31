@@ -9,4 +9,5 @@ export * from './error-response';
 export * from './store-handle';
 export * from './phone-identity';
 export * from './user-roles';
+export * from './catalogue-booking';
 //# sourceMappingURL=index.d.ts.map

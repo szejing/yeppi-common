@@ -13,6 +13,7 @@ var NotificationType;
     NotificationType["APPOINTMENT_TO_RESCHEDULE"] = "appointment_to_reschedule";
     NotificationType["PRODUCT_IMAGE_IMPORT_FAILED"] = "product_image_import_failed";
     NotificationType["PLATFORM_ANNOUNCEMENT"] = "platform_announcement";
+    NotificationType["NEW_ENQUIRY"] = "new_enquiry";
 })(NotificationType || (exports.NotificationType = NotificationType = {}));
 var NotificationSeverity;
 (function (NotificationSeverity) {
