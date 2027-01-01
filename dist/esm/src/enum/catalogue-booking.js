@@ -7,6 +7,7 @@ export var BookingTimeMode;
 export var CatalogueEnquiryStatus;
 (function (CatalogueEnquiryStatus) {
     CatalogueEnquiryStatus["PENDING"] = "pending";
+    CatalogueEnquiryStatus["IN_PROGRESS"] = "in_progress";
     CatalogueEnquiryStatus["CONFIRMED"] = "confirmed";
     CatalogueEnquiryStatus["DECLINED"] = "declined";
     CatalogueEnquiryStatus["CANCELLED"] = "cancelled";

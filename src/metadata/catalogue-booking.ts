@@ -216,7 +216,16 @@ export type CatalogueEnquirySummary = CatalogueEnquiryReceipt & CatalogueContact
 	updated_at: IsoDateTime;
 };
 
+export type CatalogueEnquiryActivity = {
+	id: number;
+	kind: 'status' | 'schedule' | 'note' | 'reference';
+	status?: CatalogueEnquiryStatus;
+	actor: string;
+	at: string;
+};
+
 export type CatalogueEnquiryDetail = CatalogueEnquirySummary & {
+	activity?: CatalogueEnquiryActivity[];
 	internal_note: string | null;
 	decision_reason: string | null;
 	form_version_id: string | null;
@@ -233,7 +242,7 @@ export type CatalogueEnquiryList = {
 };
 
 export type CatalogueEnquiryDecisionInput = {
-	status: CatalogueEnquiryStatus.CONFIRMED | CatalogueEnquiryStatus.DECLINED | CatalogueEnquiryStatus.CANCELLED;
+	status: CatalogueEnquiryStatus.IN_PROGRESS | CatalogueEnquiryStatus.CONFIRMED | CatalogueEnquiryStatus.DECLINED | CatalogueEnquiryStatus.CANCELLED;
 	reason?: string | null;
 };
 

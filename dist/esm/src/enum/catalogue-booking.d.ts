@@ -5,6 +5,7 @@ export declare enum BookingTimeMode {
 }
 export declare enum CatalogueEnquiryStatus {
     PENDING = "pending",
+    IN_PROGRESS = "in_progress",
     CONFIRMED = "confirmed",
     DECLINED = "declined",
     CANCELLED = "cancelled"
